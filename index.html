@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Gastos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Control de Gastos</h1>
+        <p>Registra tus ingresos y gastos, visualiza el saldo y organiza tus finanzas.</p>
+        <div class="header-tags">
+          <span>Control diario</span>
+          <span>Balance rápido</span>
+          <span>Metas financieras</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card form-card">
+      <h2>Agregar gasto / ingreso</h2>
+      <form id="expense-form" class="expense-form">
+        <div class="field-group">
+          <label for="description">Descripción</label>
+          <input type="text" id="description" placeholder="Ej. Compra de mercado" required />
+        </div>
+        <div class="field-group">
+          <label for="amount">Monto</label>
+          <input type="number" id="amount" step="0.01" placeholder="0.00" required />
+        </div>
+        <div class="field-group">
+          <label for="type">Tipo</label>
+          <select id="type">
+            <option value="expense">Gasto</option>
+            <option value="income">Ingreso</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </form>
+    </section>
+
+    <section class="card summary-card">
+      <h2>Resumen</h2>
+      <p class="summary-note">Mantén tu saldo bajo control y revisa el total de cada categoría.</p>
+      <div class="summary-grid">
+        <div class="summary-item summary-income">
+          <span>Ingresos</span>
+          <strong id="income-value">$0.00</strong>
+        </div>
+        <div class="summary-item summary-expense">
+          <span>Gastos</span>
+          <strong id="expense-value">$0.00</strong>
+        </div>
+        <div class="summary-item summary-balance">
+          <span>Saldo</span>
+          <strong id="balance-value">$0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-header">
+        <h2>Gráfica de sectores</h2>
+        <p>Comparación entre ingresos y gastos.</p>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="budget-chart" width="360" height="360"></canvas>
+      </div>
+      <div class="chart-legend">
+        <span class="legend-item legend-income"><strong>Ingresos</strong></span>
+        <span class="legend-item legend-expense"><strong>Gastos</strong></span>
+      </div>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Movimientos</h2>
+        <button id="clear-all" class="btn btn-secondary">Borrar todo</button>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="income">Ingresos</button>
+        <button class="filter-btn" data-filter="expense">Gastos</button>
+      </div>
+      <p class="list-note">Filtra tus movimientos por categoría o revisa todo el registro completo.</p>
+      <ul id="expense-list" class="expense-list"></ul>
+      <p id="empty-message" class="empty-message">No hay movimientos registrados.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
